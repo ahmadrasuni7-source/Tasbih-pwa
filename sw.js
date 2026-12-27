@@ -1,4 +1,4 @@
-const C="tasbih-v7";
-self.addEventListener("install",e=>{self.skipWaiting()});
+const C="tasbih-ios-v1";
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "alhamdulillah.mp3", "allahuakbar.mp3", "allahummashallialamuhammad.mp3", "astaghfirullah.mp3", "dzikirnabiyunus.mp3", "hasbunallah.mp3", "hauqala.mp3", "lailahaillallah.mp3", "subhanallah.mp3", "subhanallahwabihamdih.mp3"])).catch(()=>{}))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request,{cache:"no-cache"}).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request)))});

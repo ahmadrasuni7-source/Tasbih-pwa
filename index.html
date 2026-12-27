@@ -2,6 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tasbih Motion</title>
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tasbih Motion"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#070f24"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--a:#070f24;--b:#1f3a78;--ac:#ffd27a;--tx:#f4f1e8;color-scheme:dark;box-sizing:border-box;padding-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
@@ -856,7 +857,7 @@ cv.addEventListener("pointerleave",()=>{yawT=0});
 function chips(id,items,get,set){const e=$(id);e.innerHTML="";items.forEach((x,i)=>{const b=document.createElement("button");b.className="chip"+(get(i)?" on":"");b.textContent=Array.isArray(x)?x[x.length>2?0:1]:x;b.onclick=()=>{set(i);chips(id,items,get,set)};e.appendChild(b)})}
 const SHS=["#sheet","#ssheet","#dsheet","#tsheet","#psheet","#gsheet","#hsheet","#bsheet","#vsheet"],shOpen=()=>SHS.some(i=>$(i).classList.contains("open")),closeSheets=()=>SHS.forEach(i=>$(i).classList.remove("open"));
 const PROD={sub:"premium_6bulan",once:"premium_selamanya"},PREM_OB=[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],PREM_SN=["k2","k3","k4","k5","k6"];
-const isP=()=>!!S.prem,lockedOb=i=>PREM_OB.includes(i)&&!isP(),lockedSn=k=>PREM_SN.includes(k)&&!isP();
+S.prem=true;const isP=()=>true,lockedOb=i=>PREM_OB.includes(i)&&!isP(),lockedSn=k=>PREM_SN.includes(k)&&!isP();
 function ask(t,fn){$("#cft").textContent=t;$("#cf").classList.add("open");$("#cfy").onclick=()=>{$("#cf").classList.remove("open");fn()};$("#cfn").onclick=()=>$("#cf").classList.remove("open")}
 function buildP(){const perm=!!S.prem;$("#pst").textContent=perm?tr("Premium aktif. Terima kasih!"):tr("Buka semua fitur premium:");$("#pbuy").style.display=perm?"none":"";$("#ptr").style.display=perm||!$("#ptr").textContent?"none":""}
 const LN=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;let nOk=0,nT=0;
